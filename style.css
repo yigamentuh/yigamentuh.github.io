@@ -10,8 +10,8 @@
   --note: #7a5848;         /* milk-chocolate note heads */
   --blush: #f3cfc6;
 
-  --serif: "Young Serif", Georgia, serif;
-  --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --measure: 40rem;
 }
@@ -19,6 +19,10 @@
 *,
 *::before,
 *::after { box-sizing: border-box; }
+
+.wordmark, .page-title, .hero h1, .np-title, .track h2, .project h2, .thanks {
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
 
 html { -webkit-text-size-adjust: 100%; }
 
@@ -119,7 +123,7 @@ main {
 
 .page-title {
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(2.1rem, 5vw, 2.8rem);
   line-height: 1.15;
   margin: 3.5rem 0 0.75rem;
@@ -146,11 +150,118 @@ main {
 
 /* ---------- home ---------- */
 
-.hero { padding-top: 3rem; }
+.hero { padding-top: 2.25rem; }
+
+/* ---------- the little piano ---------- */
+
+.piano-wrap { margin: 0 0 3rem; }
+
+.piano {
+  position: relative;
+  display: flex;
+  height: 9.5rem;
+  max-width: 44rem;
+  padding: 0.55rem 0.55rem 0.6rem;
+  background: var(--ink);
+  border-radius: 16px 16px 18px 18px;
+  touch-action: none;           /* lets a finger slide across the keys */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.key {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.key.white {
+  flex: 1 1 0;
+  margin: 0 1.5px;
+  background: #fffdf9;
+  border-radius: 0 0 8px 8px;
+  box-shadow: inset 0 -5px 0 var(--paper-deep);
+  transition: background-color 0.12s, box-shadow 0.12s;
+}
+
+.key.black {
+  position: absolute;
+  top: 0.55rem;
+  width: 3.4%;
+  height: 58%;
+  transform: translateX(-50%);
+  background: var(--note);
+  border-radius: 0 0 6px 6px;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.18);
+  z-index: 1;
+  transition: background-color 0.12s;
+}
+/* black keys sit on the seams between white keys, inside the case padding */
+.piano { --pad: 0.55rem; }
+.key.black { left: calc(var(--pad) + (100% - 2 * var(--pad)) * var(--f)); }
+
+.key.white.is-on {
+  background: #d7ece8;
+  box-shadow: inset 0 -2px 0 var(--staff);
+}
+.key.black.is-on { background: var(--teal); }
+
+.key:focus-visible { outline: 2px solid var(--blush); outline-offset: -4px; }
+
+/* a tiny note floats up from a key when it's played */
+.float-note {
+  position: absolute;
+  top: -0.2rem;
+  font-family: var(--sans);
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--note);
+  pointer-events: none;
+  animation: float-up 0.9s ease-out forwards;
+  z-index: 2;
+}
+@keyframes float-up {
+  from { transform: translate(-50%, 0) rotate(-8deg); opacity: 1; }
+  to   { transform: translate(-50%, -2.6rem) rotate(8deg); opacity: 0; }
+}
+
+.piano-caption {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.9rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.open-to {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0.2rem 0.75rem 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--blush);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.open-to .dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+.play-btn[aria-pressed="true"] svg { display: none; }
 
 .hero h1 {
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(2.8rem, 8vw, 4.6rem);
   line-height: 1.02;
   letter-spacing: -0.01em;
@@ -386,10 +497,42 @@ main {
 .site-footer {
   max-width: 56rem;
   margin: 0 auto;
-  padding: 0 1.5rem 2.5rem;
+  padding: 1.5rem 1.5rem 2.5rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  flex-wrap: wrap;
   color: var(--ink-soft);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
+.site-footer .thanks {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.25rem;
+}
+
+.copy-btn {
+  font: inherit;
+  font-size: 0.85rem;
+  margin-left: 0.5rem;
+  padding: 0.15rem 0.7rem;
+  color: var(--ink);
+  background: var(--paper-deep);
+  border: 1px solid var(--staff);
+  border-radius: 999px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.copy-btn:hover { border-color: var(--teal); }
 
 /* ---------- small screens ---------- */
 
@@ -402,7 +545,14 @@ main {
   .project.featured { padding: 1.25rem; }
 }
 
+@media (max-width: 560px) {
+  .piano { height: 7.5rem; padding: 0.4rem 0.4rem 0.45rem; --pad: 0.4rem; }
+  .key.white { margin: 0 1px; border-radius: 0 0 5px 5px; }
+  .key.black { top: 0.4rem; width: 4%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .float-note { display: none; }
   .melody .note.is-playing { animation: none; }
   * { transition: none !important; }
 }

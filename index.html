@@ -8,7 +8,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,100,1&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,65 +26,50 @@
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hello">
-      <h1 id="hello">Hi, I'm Yiga.</h1>
-      <p class="intro">I'm a Computer Systems Engineering student at Carleton University in Ottawa. I like building things where hardware and software meet, and I'm looking for internships in 2027.</p>
-
-      <figure class="melody">
-        <svg viewBox="40 22 560 130" role="group" aria-label="A short melody you can play, one note at a time">
-        <line class="line" x1="40" y1="40" x2="600" y2="40"/>
-        <line class="line" x1="40" y1="55" x2="600" y2="55"/>
-        <line class="line" x1="40" y1="70" x2="600" y2="70"/>
-        <line class="line" x1="40" y1="85" x2="600" y2="85"/>
-        <line class="line" x1="40" y1="100" x2="600" y2="100"/>
-        <g class="note" role="button" tabindex="0" data-freq="392.0" aria-label="Play G">
-          <rect class="hit" x="50" y="33.0" width="40" height="104" rx="8"/>
-          <line class="stem" x1="79.5" y1="83.0" x2="79.5" y2="39.0"/>
-          <ellipse class="head" cx="70" cy="85.0" rx="10.5" ry="7.5" transform="rotate(-20 70 85.0)"/>
-        </g>
-        <g class="note" role="button" tabindex="0" data-freq="493.88" aria-label="Play B">
-          <rect class="hit" x="122" y="18.0" width="40" height="104" rx="8"/>
-          <line class="stem" x1="132.5" y1="72.0" x2="132.5" y2="116.0"/>
-          <ellipse class="head" cx="142" cy="70.0" rx="10.5" ry="7.5" transform="rotate(-20 142 70.0)"/>
-        </g>
-        <g class="note" role="button" tabindex="0" data-freq="587.33" aria-label="Play D">
-          <rect class="hit" x="194" y="3.0" width="40" height="104" rx="8"/>
-          <line class="stem" x1="204.5" y1="57.0" x2="204.5" y2="101.0"/>
-          <ellipse class="head" cx="214" cy="55.0" rx="10.5" ry="7.5" transform="rotate(-20 214 55.0)"/>
-        </g>
-        <g class="note" role="button" tabindex="0" data-freq="783.99" aria-label="Play G">
-          <rect class="hit" x="266" y="-19.5" width="40" height="104" rx="8"/>
-          <line class="stem" x1="276.5" y1="34.5" x2="276.5" y2="78.5"/>
-          <ellipse class="head" cx="286" cy="32.5" rx="10.5" ry="7.5" transform="rotate(-20 286 32.5)"/>
-        </g>
-        <g class="note" role="button" tabindex="0" data-freq="659.25" aria-label="Play E">
-          <rect class="hit" x="338" y="-4.5" width="40" height="104" rx="8"/>
-          <line class="stem" x1="348.5" y1="49.5" x2="348.5" y2="93.5"/>
-          <ellipse class="head" cx="358" cy="47.5" rx="10.5" ry="7.5" transform="rotate(-20 358 47.5)"/>
-        </g>
-        <g class="note" role="button" tabindex="0" data-freq="523.25" aria-label="Play C">
-          <rect class="hit" x="410" y="10.5" width="40" height="104" rx="8"/>
-          <line class="stem" x1="420.5" y1="64.5" x2="420.5" y2="108.5"/>
-          <ellipse class="head" cx="430" cy="62.5" rx="10.5" ry="7.5" transform="rotate(-20 430 62.5)"/>
-        </g>
-        <g class="note" role="button" tabindex="0" data-freq="587.33" aria-label="Play D">
-          <rect class="hit" x="482" y="3.0" width="40" height="104" rx="8"/>
-          <line class="stem" x1="492.5" y1="57.0" x2="492.5" y2="101.0"/>
-          <ellipse class="head" cx="502" cy="55.0" rx="10.5" ry="7.5" transform="rotate(-20 502 55.0)"/>
-        </g>
-        <g class="note" role="button" tabindex="0" data-freq="493.88" aria-label="Play B">
-          <rect class="hit" x="554" y="18.0" width="40" height="104" rx="8"/>
-          <line class="stem" x1="564.5" y1="72.0" x2="564.5" y2="116.0"/>
-          <ellipse class="head" cx="574" cy="70.0" rx="10.5" ry="7.5" transform="rotate(-20 574 70.0)"/>
-        </g>
-        </svg>
-        <figcaption class="melody-caption">
-          <span>Tap a note to hear it, or</span>
-          <button class="play-btn" type="button" id="play-all">
+      <figure class="piano-wrap">
+        <div class="piano" role="group" aria-label="A small piano you can play">
+          <button class="key white" type="button" data-note="F3" aria-label="F"></button>
+          <button class="key white" type="button" data-note="G3" aria-label="G"></button>
+          <button class="key white" type="button" data-note="A3" aria-label="A"></button>
+          <button class="key white" type="button" data-note="B3" aria-label="B"></button>
+          <button class="key white" type="button" data-note="C4" aria-label="C"></button>
+          <button class="key white" type="button" data-note="D4" aria-label="D"></button>
+          <button class="key white" type="button" data-note="E4" aria-label="E"></button>
+          <button class="key white" type="button" data-note="F4" aria-label="F"></button>
+          <button class="key white" type="button" data-note="G4" aria-label="G"></button>
+          <button class="key white" type="button" data-note="A4" aria-label="A"></button>
+          <button class="key white" type="button" data-note="B4" aria-label="B"></button>
+          <button class="key white" type="button" data-note="C5" aria-label="C"></button>
+          <button class="key white" type="button" data-note="D5" aria-label="D"></button>
+          <button class="key white" type="button" data-note="E5" aria-label="E"></button>
+          <button class="key white" type="button" data-note="F5" aria-label="F"></button>
+          <button class="key white" type="button" data-note="G5" aria-label="G"></button>
+          <button class="key white" type="button" data-note="A5" aria-label="A"></button>
+          <button class="key black" type="button" data-note="F#3" aria-label="F sharp" style="--f:0.05882"></button>
+          <button class="key black" type="button" data-note="G#3" aria-label="G sharp" style="--f:0.11765"></button>
+          <button class="key black" type="button" data-note="A#3" aria-label="A sharp" style="--f:0.17647"></button>
+          <button class="key black" type="button" data-note="C#4" aria-label="C sharp" style="--f:0.29412"></button>
+          <button class="key black" type="button" data-note="D#4" aria-label="D sharp" style="--f:0.35294"></button>
+          <button class="key black" type="button" data-note="F#4" aria-label="F sharp" style="--f:0.47059"></button>
+          <button class="key black" type="button" data-note="G#4" aria-label="G sharp" style="--f:0.52941"></button>
+          <button class="key black" type="button" data-note="A#4" aria-label="A sharp" style="--f:0.58824"></button>
+          <button class="key black" type="button" data-note="C#5" aria-label="C sharp" style="--f:0.70588"></button>
+          <button class="key black" type="button" data-note="D#5" aria-label="D sharp" style="--f:0.76471"></button>
+          <button class="key black" type="button" data-note="F#5" aria-label="F sharp" style="--f:0.88235"></button>
+          <button class="key black" type="button" data-note="G#5" aria-label="G sharp" style="--f:0.94118"></button>
+        </div>
+        <figcaption class="piano-caption">
+          <span class="hint">Click a key, then glide over the keys to play.</span>
+          <button class="play-btn" type="button" id="play-arabesque" aria-pressed="false">
             <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0.5l8 4.5-8 4.5z"/></svg>
-            Play the melody
+            <span class="label">Play the opening of Debussy's Arabesque No. 1</span>
           </button>
         </figcaption>
       </figure>
+
+      <h1 id="hello">Hi, I'm Yiga.</h1>
+      <p class="intro">I'm a Computer Systems Engineering student at Carleton University in Ottawa. I like building things where hardware and software meet.</p>
+      <p class="open-to"><span class="dot" aria-hidden="true"></span>Open to engineering internships in 2027</p>
 
       <div class="now-playing">
         <p class="np-label">Currently building</p>
@@ -102,7 +87,12 @@
     </section>
   </main>
   <footer class="site-footer">
-    <p>Yiga Mentuh, Ottawa and Milton, Ontario</p>
+    <p class="thanks">Thanks for listening <span aria-hidden="true">&#9834;</span></p>
+    <ul class="footer-links">
+      <li><a href="https://github.com/yigamentuh">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/yiga-mentuh/">LinkedIn</a></li>
+      <li><a href="mailto:yigamentuh@gmail.com">Email</a></li>
+    </ul>
   </footer>
   <script src="script.js"></script>
 </body>

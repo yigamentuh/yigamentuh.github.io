@@ -10,7 +10,7 @@
   --note: #7a5848;         /* milk-chocolate note heads */
   --blush: #f3cfc6;
 
-  --serif: "Caprasimo", Georgia, serif;
+  --serif: "Fraunces", Georgia, serif;
   --sans: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --measure: 40rem;
@@ -19,6 +19,10 @@
 *,
 *::before,
 *::after { box-sizing: border-box; }
+
+.wordmark, .page-title, .hero h1, .np-title, .track h2, .project h2, .footer-name, .label-text {
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
 
 
 
@@ -121,7 +125,7 @@ main {
 
 .page-title {
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(2.1rem, 5vw, 2.8rem);
   line-height: 1.15;
   margin: 3.5rem 0 0.75rem;
@@ -247,7 +251,7 @@ main {
 
 .hero h1 {
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(2.8rem, 8vw, 4.6rem);
   line-height: 1.02;
   letter-spacing: -0.01em;

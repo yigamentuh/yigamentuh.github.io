@@ -152,91 +152,79 @@ main {
 
 .hero { padding-top: 2.25rem; }
 
-/* ---------- the little piano ---------- */
+/* ---------- hero layout ---------- */
 
-.piano-wrap { margin: 0 0 3rem; }
-
-.piano {
-  position: relative;
-  display: flex;
-  height: 9.5rem;
-  max-width: 44rem;
-  padding: 0.55rem 0.55rem 0.6rem;
-  background: var(--ink);
-  border-radius: 16px 16px 18px 18px;
-  touch-action: none;           /* lets a finger slide across the keys */
-  user-select: none;
-  -webkit-user-select: none;
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
+  column-gap: 2.5rem;
+  align-items: center;
 }
+.hero > .now-playing,
+.hero > .home-links { grid-column: 1 / -1; }
 
-.key {
-  -webkit-appearance: none;
-  appearance: none;
-  border: 0;
+/* ---------- the little record player ---------- */
+
+.turntable-wrap { margin: 0; }
+
+.turntable {
+  display: block;
+  width: 100%;
   padding: 0;
-  margin: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
-  font: inherit;
+  border-radius: 24px;
+  position: relative;
 }
+.turntable svg { display: block; width: 100%; height: auto; overflow: visible; }
 
-.key.white {
-  flex: 1 1 0;
-  margin: 0 1.5px;
-  background: #fffdf9;
-  border-radius: 0 0 8px 8px;
-  box-shadow: inset 0 -5px 0 var(--paper-deep);
-  transition: background-color 0.12s, box-shadow 0.12s;
-}
+.tt-shadow   { fill: var(--staff); }
+.tt-base     { fill: #fffdf9; stroke: var(--ink); stroke-width: 2.5; }
+.tt-platter  { fill: var(--paper-deep); }
+.vinyl       { fill: var(--ink); }
+.groove      { fill: none; stroke: #594a44; stroke-width: 1; }
+.shine       { fill: #ffffff; opacity: 0.1; }
+.label       { fill: var(--blush); }
+.label-text  { font-family: var(--serif); font-size: 10px; fill: var(--ink); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.label-sub   { font-family: var(--sans); font-size: 6.5px; fill: var(--ink-soft); }
+.spindle     { fill: #fffdf9; }
+.arm         { stroke: var(--note); stroke-width: 5; stroke-linecap: round; }
+.head        { fill: var(--note); }
+.pivot       { fill: var(--note); }
+.pivot-cap   { fill: #fffdf9; }
+.tt-knob     { fill: var(--teal); }
+.tt-light    { fill: var(--staff); transition: fill 0.3s; }
 
-.key.black {
-  position: absolute;
-  top: 0.55rem;
-  width: 3.4%;
-  height: 58%;
-  transform: translateX(-50%);
-  background: var(--note);
-  border-radius: 0 0 6px 6px;
-  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.18);
-  z-index: 1;
-  transition: background-color 0.12s;
-}
-/* black keys sit on the seams between white keys, inside the case padding */
-.piano { --pad: 0.55rem; }
-.key.black { left: calc(var(--pad) + (100% - 2 * var(--pad)) * var(--f)); }
+.tt-record { transform-box: view-box; transform-origin: 130px 118px; }
+.tt-arm    { transform-box: view-box; transform-origin: 262px 52px; transition: transform 0.7s cubic-bezier(.5, 0, .3, 1.3); }
 
-.key.white.is-on {
-  background: #d7ece8;
-  box-shadow: inset 0 -2px 0 var(--staff);
-}
-.key.black.is-on { background: var(--teal); }
+.turntable.is-playing .tt-record { animation: spin 1.8s linear infinite; }   /* 33 1/3 rpm */
+.turntable.is-playing .tt-arm    { transform: rotate(25deg); }
+.turntable.is-playing .tt-light  { fill: var(--teal); }
+.turntable:hover .tt-knob        { fill: var(--note); }
 
-.key:focus-visible { outline: 2px solid var(--blush); outline-offset: -4px; }
+@keyframes spin { to { transform: rotate(360deg); } }
 
-/* a tiny note floats up from a key when it's played */
+/* little notes drift up from the record while it plays */
 .float-note {
   position: absolute;
-  top: -0.2rem;
   font-family: var(--sans);
-  font-size: 1.15rem;
   line-height: 1;
   color: var(--note);
   pointer-events: none;
-  animation: float-up 0.9s ease-out forwards;
-  z-index: 2;
+  animation: drift 1.6s ease-out forwards;
 }
-@keyframes float-up {
-  from { transform: translate(-50%, 0) rotate(-8deg); opacity: 1; }
-  to   { transform: translate(-50%, -2.6rem) rotate(8deg); opacity: 0; }
+@keyframes drift {
+  from { transform: translate(-50%, 0) rotate(-10deg); opacity: 0.95; }
+  to   { transform: translate(calc(-50% + var(--dx, 0px)), -4.5rem) rotate(12deg); opacity: 0; }
 }
 
-.piano-caption {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem 1rem;
-  flex-wrap: wrap;
-  margin-top: 0.9rem;
+.tt-caption {
+  margin-top: 0.85rem;
   color: var(--ink-soft);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
 }
 
 .open-to {
@@ -545,14 +533,14 @@ main {
   .project.featured { padding: 1.25rem; }
 }
 
-@media (max-width: 560px) {
-  .piano { height: 7.5rem; padding: 0.4rem 0.4rem 0.45rem; --pad: 0.4rem; }
-  .key.white { margin: 0 1px; border-radius: 0 0 5px 5px; }
-  .key.black { top: 0.4rem; width: 4%; }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .turntable-wrap { max-width: 17rem; margin-top: 2.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .float-note { display: none; }
+  .turntable.is-playing .tt-record { animation: none; }
   .melody .note.is-playing { animation: none; }
   * { transition: none !important; }
 }

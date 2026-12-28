@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,100,1&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -26,50 +26,45 @@
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hello">
-      <figure class="piano-wrap">
-        <div class="piano" role="group" aria-label="A small piano you can play">
-          <button class="key white" type="button" data-note="F3" aria-label="F"></button>
-          <button class="key white" type="button" data-note="G3" aria-label="G"></button>
-          <button class="key white" type="button" data-note="A3" aria-label="A"></button>
-          <button class="key white" type="button" data-note="B3" aria-label="B"></button>
-          <button class="key white" type="button" data-note="C4" aria-label="C"></button>
-          <button class="key white" type="button" data-note="D4" aria-label="D"></button>
-          <button class="key white" type="button" data-note="E4" aria-label="E"></button>
-          <button class="key white" type="button" data-note="F4" aria-label="F"></button>
-          <button class="key white" type="button" data-note="G4" aria-label="G"></button>
-          <button class="key white" type="button" data-note="A4" aria-label="A"></button>
-          <button class="key white" type="button" data-note="B4" aria-label="B"></button>
-          <button class="key white" type="button" data-note="C5" aria-label="C"></button>
-          <button class="key white" type="button" data-note="D5" aria-label="D"></button>
-          <button class="key white" type="button" data-note="E5" aria-label="E"></button>
-          <button class="key white" type="button" data-note="F5" aria-label="F"></button>
-          <button class="key white" type="button" data-note="G5" aria-label="G"></button>
-          <button class="key white" type="button" data-note="A5" aria-label="A"></button>
-          <button class="key black" type="button" data-note="F#3" aria-label="F sharp" style="--f:0.05882"></button>
-          <button class="key black" type="button" data-note="G#3" aria-label="G sharp" style="--f:0.11765"></button>
-          <button class="key black" type="button" data-note="A#3" aria-label="A sharp" style="--f:0.17647"></button>
-          <button class="key black" type="button" data-note="C#4" aria-label="C sharp" style="--f:0.29412"></button>
-          <button class="key black" type="button" data-note="D#4" aria-label="D sharp" style="--f:0.35294"></button>
-          <button class="key black" type="button" data-note="F#4" aria-label="F sharp" style="--f:0.47059"></button>
-          <button class="key black" type="button" data-note="G#4" aria-label="G sharp" style="--f:0.52941"></button>
-          <button class="key black" type="button" data-note="A#4" aria-label="A sharp" style="--f:0.58824"></button>
-          <button class="key black" type="button" data-note="C#5" aria-label="C sharp" style="--f:0.70588"></button>
-          <button class="key black" type="button" data-note="D#5" aria-label="D sharp" style="--f:0.76471"></button>
-          <button class="key black" type="button" data-note="F#5" aria-label="F sharp" style="--f:0.88235"></button>
-          <button class="key black" type="button" data-note="G#5" aria-label="G sharp" style="--f:0.94118"></button>
-        </div>
-        <figcaption class="piano-caption">
-          <span class="hint">Click a key, then glide over the keys to play.</span>
-          <button class="play-btn" type="button" id="play-arabesque" aria-pressed="false">
-            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0.5l8 4.5-8 4.5z"/></svg>
-            <span class="label">Play the opening of Debussy's Arabesque No. 1</span>
-          </button>
-        </figcaption>
-      </figure>
+      <div class="hero-text">
+        <h1 id="hello">Hi, I'm Yiga.</h1>
+        <p class="intro">I'm a Computer Systems Engineering student at Carleton University in Ottawa. I like building things where hardware and software meet.</p>
+        <p class="open-to"><span class="dot" aria-hidden="true"></span>Open to engineering internships in 2027</p>
+      </div>
 
-      <h1 id="hello">Hi, I'm Yiga.</h1>
-      <p class="intro">I'm a Computer Systems Engineering student at Carleton University in Ottawa. I like building things where hardware and software meet.</p>
-      <p class="open-to"><span class="dot" aria-hidden="true"></span>Open to engineering internships in 2027</p>
+      <figure class="turntable-wrap">
+        <button class="turntable" id="turntable" type="button" aria-pressed="false"
+                aria-label="Play the syncopated triplets from Debussy's Arabesque No. 1">
+          <svg viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+            <rect class="tt-shadow" x="14" y="28" width="300" height="200" rx="24"/>
+            <rect class="tt-base" x="8" y="18" width="300" height="200" rx="24"/>
+            <circle class="tt-platter" cx="130" cy="118" r="94"/>
+            <g class="tt-record">
+              <circle class="vinyl" cx="130" cy="118" r="88"/>
+              <circle class="groove" cx="130" cy="118" r="80"/>
+              <circle class="groove" cx="130" cy="118" r="71"/>
+              <circle class="groove" cx="130" cy="118" r="62"/>
+              <circle class="groove" cx="130" cy="118" r="53"/>
+              <circle class="groove" cx="130" cy="118" r="44"/>
+              <path class="shine" d="M 74 62 A 80 80 0 0 1 130 38 L 130 74 A 44 44 0 0 0 99 87 Z"/>
+              <circle class="label" cx="130" cy="118" r="30"/>
+              <text class="label-text" x="130" y="114" text-anchor="middle">Debussy</text>
+              <text class="label-sub" x="130" y="127" text-anchor="middle">Arabesque 1</text>
+              <circle class="spindle" cx="130" cy="118" r="3"/>
+            </g>
+            <g class="tt-arm">
+              <line class="arm" x1="262" y1="52" x2="262" y2="168"/>
+              <line class="arm" x1="262" y1="168" x2="247" y2="188"/>
+              <rect class="head" x="238" y="184" width="16" height="10" rx="3" transform="rotate(-35 246 189)"/>
+              <circle class="pivot" cx="262" cy="52" r="12"/>
+              <circle class="pivot-cap" cx="262" cy="52" r="4.5"/>
+            </g>
+            <circle class="tt-knob" cx="280" cy="196" r="7"/>
+            <circle class="tt-light" cx="30" cy="198" r="4"/>
+          </svg>
+        </button>
+        <figcaption class="tt-caption" aria-live="polite">Tap the record player to hear the syncopated triplets from Debussy's Arabesque No. 1.</figcaption>
+      </figure>
 
       <div class="now-playing">
         <p class="np-label">Currently building</p>
@@ -94,6 +89,6 @@
       <li><a href="mailto:yigamentuh@gmail.com">Email</a></li>
     </ul>
   </footer>
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

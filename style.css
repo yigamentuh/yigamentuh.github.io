@@ -10,7 +10,7 @@
   --note: #7a5848;         /* milk-chocolate note heads */
   --blush: #f3cfc6;
 
-  --serif: "Fraunces", Georgia, serif;
+  --serif: "Caprasimo", Georgia, serif;
   --sans: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --measure: 40rem;
@@ -20,9 +20,7 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-.wordmark, .page-title, .hero h1, .np-title, .track h2, .project h2, .thanks {
-  font-variation-settings: "SOFT" 100, "WONK" 1;
-}
+
 
 html { -webkit-text-size-adjust: 100%; }
 
@@ -123,7 +121,7 @@ main {
 
 .page-title {
   font-family: var(--serif);
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(2.1rem, 5vw, 2.8rem);
   line-height: 1.15;
   margin: 3.5rem 0 0.75rem;
@@ -186,7 +184,7 @@ main {
 .groove      { fill: none; stroke: #594a44; stroke-width: 1; }
 .shine       { fill: #ffffff; opacity: 0.1; }
 .label       { fill: var(--blush); }
-.label-text  { font-family: var(--serif); font-size: 10px; fill: var(--ink); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.label-text  { font-family: var(--serif); font-size: 9.5px; fill: var(--ink); }
 .label-sub   { font-family: var(--sans); font-size: 6.5px; fill: var(--ink-soft); }
 .spindle     { fill: #fffdf9; }
 .arm         { stroke: var(--note); stroke-width: 5; stroke-linecap: round; }
@@ -249,7 +247,7 @@ main {
 
 .hero h1 {
   font-family: var(--serif);
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(2.8rem, 8vw, 4.6rem);
   line-height: 1.02;
   letter-spacing: -0.01em;
@@ -483,29 +481,43 @@ main {
 /* ---------- footer ---------- */
 
 .site-footer {
-  max-width: 56rem;
-  margin: 0 auto;
-  padding: 1.5rem 1.5rem 2.5rem;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  flex-wrap: wrap;
+  width: calc(100% - 3rem);
+  max-width: 53rem;
+  margin: 2rem auto 0;
+  padding: 1.75rem 0 2.5rem;
+  border-top: 1px solid var(--staff);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem 2rem;
   color: var(--ink-soft);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
 }
-.site-footer .thanks {
-  margin: 0;
+.footer-id p { margin: 0; }
+.footer-name {
   font-family: var(--serif);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   color: var(--ink);
+  margin-bottom: 0.2rem !important;
 }
 .footer-links {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  gap: 1.25rem;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+.footer-copy {
+  grid-column: 1 / -1;
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 560px) {
+  .site-footer { grid-template-columns: 1fr; }
+  .footer-links { align-items: flex-start; }
 }
 
 .copy-btn {

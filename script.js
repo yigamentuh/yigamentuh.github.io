@@ -1,6 +1,9 @@
 // Record player on the home page + copy-email button on the contact page.
 // Sound only starts when the visitor presses the record player (browsers require a click first).
 (function () {
+  // keep the footer's copyright year current
+  document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().getFullYear()));
+
   // ---------- copy email ----------
   document.querySelectorAll(".copy-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {

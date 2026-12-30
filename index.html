@@ -9,12 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,100,1&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"sea"}catch(e){document.documentElement.dataset.theme="sea"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="band">
   <header class="site-header">
-    <a class="wordmark" href="index.html"><svg viewBox="0 0 22 30" aria-hidden="true"><ellipse cx="8" cy="24" rx="7" ry="5" transform="rotate(-20 8 24)" fill="#7a5848"/><path d="M14 23V3c3 2 7 4 7 9" fill="none" stroke="#7a5848" stroke-width="2.4" stroke-linecap="round"/></svg>Yiga Mentuh</a>
+    <a class="wordmark" href="index.html"><svg viewBox="0 0 22 30" aria-hidden="true"><ellipse cx="8" cy="24" rx="7" ry="5" transform="rotate(-20 8 24)" fill="currentColor"/><path d="M14 23V3c3 2 7 4 7 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Yiga Mentuh</a>
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
@@ -23,15 +25,14 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
+    <button class="theme-btn" type="button" hidden><span class="swatch" aria-hidden="true"></span><span class="theme-name">Sea Glass</span></button>
   </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="hello">
+  <section class="hero" aria-labelledby="hello">
       <div class="hero-text">
         <h1 id="hello">Hi, I'm Yiga.</h1>
         <p class="intro">I'm a Computer Systems Engineering student at Carleton University in Ottawa. I like building things where hardware and software meet.</p>
-        <p class="open-to"><span class="dot" aria-hidden="true"></span>Open to engineering internships in 2027</p>
+        <p class="open-to">Open to engineering internships in 2027</p>
       </div>
-
       <figure class="turntable-wrap">
         <button class="turntable" id="turntable" type="button" aria-pressed="false"
                 aria-label="Play bars 4 to 16 of Debussy's Arabesque No. 1">
@@ -65,21 +66,24 @@
         </button>
         <figcaption class="tt-caption" aria-live="polite">Tap the record player to hear bars 4 to 16 of Debussy's Arabesque No. 1.</figcaption>
       </figure>
-
-      <div class="now-playing">
-        <p class="np-label">Currently building</p>
-        <p class="np-title">ESP hair clip</p>
-        <p class="np-sub">A hair clip that shows the song I'm listening to</p>
-        <div class="bar" role="img" aria-label="Progress: working prototype, 3D-printed case still to come"><span></span></div>
-        <div class="bar-times"><span>Prototype</span><span>Printed case</span></div>
+  </section>
+  <canvas class="staff" aria-hidden="true"></canvas>
+  </div>
+  <main id="main">
+    <section class="clip-row" aria-labelledby="clip-h">
+      <div class="toy" data-toy="hairclip"></div>
+      <div>
+        <h2 id="clip-h">I'm building a musical hair clip</h2>
+        <p>This is Hairclipify, and that's a browser copy of what its screen shows. Press Theme to change the clip and the whole site with it. Hold Key and it goes to sleep.</p>
+        <p>Next, I want it to show the song I'm listening to, and it needs a 3D-printed case.</p>
+        <p><a href="projects.html#hairclipify">Read about Hairclipify</a></p>
       </div>
-
-      <ul class="home-links">
-        <li><a href="experience.html">See my experience</a></li>
-        <li><a href="projects.html">Browse my projects</a></li>
-        <li><a href="contact.html">Get in touch</a></li>
-      </ul>
     </section>
+    <ul class="home-links">
+      <li><a href="projects.html">Play with my projects</a></li>
+      <li><a href="experience.html">See my experience</a></li>
+      <li><a href="contact.html">Get in touch</a></li>
+    </ul>
   </main>
   <footer class="site-footer">
     <div class="footer-id">
@@ -94,6 +98,7 @@
     </ul>
     <p class="footer-copy">&copy; <span class="year">2026</span> Yiga Mentuh</p>
   </footer>
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
+  <script src="toys.js?v=7"></script>
 </body>
 </html>

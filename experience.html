@@ -9,12 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,100,1&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"sea"}catch(e){document.documentElement.dataset.theme="sea"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="band">
   <header class="site-header">
-    <a class="wordmark" href="index.html"><svg viewBox="0 0 22 30" aria-hidden="true"><ellipse cx="8" cy="24" rx="7" ry="5" transform="rotate(-20 8 24)" fill="#7a5848"/><path d="M14 23V3c3 2 7 4 7 9" fill="none" stroke="#7a5848" stroke-width="2.4" stroke-linecap="round"/></svg>Yiga Mentuh</a>
+    <a class="wordmark" href="index.html"><svg viewBox="0 0 22 30" aria-hidden="true"><ellipse cx="8" cy="24" rx="7" ry="5" transform="rotate(-20 8 24)" fill="currentColor"/><path d="M14 23V3c3 2 7 4 7 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Yiga Mentuh</a>
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
@@ -23,57 +25,63 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
+    <button class="theme-btn" type="button" hidden><span class="swatch" aria-hidden="true"></span><span class="theme-name">Sea Glass</span></button>
   </header>
-  <main id="main">
+  <div class="page-head">
     <h1 class="page-title">Experience</h1>
-    <p class="lede">Where I've worked and what I've helped with, newest first.</p>
+    <p class="lede">Where I've worked and what I've helped with. The bouncing bars mean I'm still doing it.</p>
+  </div>
+  <canvas class="staff" aria-hidden="true"></canvas>
+  </div>
+  <main id="main">
     <ol class="tracklist">
-      <li class="track">
-        <span class="track-no">1</span>
+      <li class="track now">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
         <div>
           <h2>Creative Director, Brand Strategist &amp; Front-End Developer</h2>
           <p class="where">Juneberry Clothing, Ottawa</p>
-          <ul>
-            <li>Helped build the brand's website as a front-end developer.</li>
-            <li>Help plan promotional content for the brand, which has grown to 117k+ Instagram followers and 49k+ TikTok followers.</li>
-            <li>Track inventory and production expenses in Excel, using formulas to monitor spending against the budget.</li>
+          <ul class="notes">
+            <li>Designed and built the brand's website for desktop and mobile, with an animated entrance, search and saved items.</li>
+            <li>Supported the launch, which drew about 4,000 site sessions and 1,200 live viewers, with 333 orders in 25 minutes.</li>
+            <li>Design promotional media and product drops for an audience of 117k+ Instagram and 49k+ TikTok followers.</li>
+            <li>Track drop inventory and production costs in Excel, using formulas to compare actual spending against budget.</li>
           </ul>
         </div>
         <p class="track-time">May 2026 to now</p>
       </li>
+      <li class="track now">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div>
+          <h2>SCESoc and CSES Representative</h2>
+          <p class="where">Systems &amp; Computer Engineering Society, Carleton University</p>
+          <ul class="notes">
+            <li>Maintain the society's website, keeping its content current and archiving outdated pages.</li>
+            <li>Helped organize 3 student events: Resume Roast, Pops with Profs, and a Barcade Night that sold 60 tickets.</li>
+            <li>Help run technical workshops and tech talks, and support students with debugging and setting up course tools.</li>
+          </ul>
+        </div>
+        <p class="track-time">Nov 2026 to now</p>
+      </li>
       <li class="track">
-        <span class="track-no">2</span>
+        <span class="eq off" aria-hidden="true"><i></i><i></i><i></i></span>
         <div>
           <h2>Programming Director</h2>
           <p class="where">Carleton Engineering Competition, Ottawa</p>
-          <ul>
-            <li>Designed a 5-hour, multi-level decryption challenge for 40+ engineering students, with encoded and corrupted files that got harder at each level.</li>
-            <li>Helped teams debug their Python and C++ code during the event and gave advice on using AI tools.</li>
+          <ul class="notes">
+            <li>Built a 5-hour decryption challenge in Python and C++ for 40+ students, covering XOR, hex decoding and parsing.</li>
+            <li>Debugged live submissions from 10 teams and wrote the rubric used to pick Carleton's team for provincials.</li>
           </ul>
         </div>
         <p class="track-time">Jun to Nov 2025</p>
       </li>
       <li class="track">
-        <span class="track-no">3</span>
-        <div>
-          <h2>SCESoc and CSES Representative</h2>
-          <p class="where">Carleton University</p>
-          <ul>
-            <li>Help plan and run technical workshops and tech talks for engineering students.</li>
-            <li>Help students with their code and course tools at study and help sessions.</li>
-            <li>Organizer for cuHacking, Carleton's student hackathon.</li>
-          </ul>
-        </div>
-        <p class="track-time"></p>
-      </li>
-      <li class="track">
-        <span class="track-no">4</span>
+        <span class="eq off" aria-hidden="true"><i></i><i></i><i></i></span>
         <div>
           <h2>Technical Coding Intern</h2>
           <p class="where">Code Ninjas, Milton</p>
-          <ul>
-            <li>Helped students find and fix logic errors across 30+ game projects in Minecraft and Roblox, including Lua scripts.</li>
-            <li>Documented level logic for the Impact visual coding tool, explaining how visual blocks translate into code.</li>
+          <ul class="notes">
+            <li>Reviewed and debugged 100+ student Minecraft and Roblox projects while teaching students Lua scripting.</li>
+            <li>Wrote guides that explain how visual code blocks in the Impact IDE translate into text-based code.</li>
           </ul>
         </div>
         <p class="track-time">Jul to Aug 2023</p>
@@ -93,6 +101,6 @@
     </ul>
     <p class="footer-copy">&copy; <span class="year">2026</span> Yiga Mentuh</p>
   </footer>
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

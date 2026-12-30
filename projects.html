@@ -9,12 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,100,1&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"sea"}catch(e){document.documentElement.dataset.theme="sea"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="band">
   <header class="site-header">
-    <a class="wordmark" href="index.html"><svg viewBox="0 0 22 30" aria-hidden="true"><ellipse cx="8" cy="24" rx="7" ry="5" transform="rotate(-20 8 24)" fill="#7a5848"/><path d="M14 23V3c3 2 7 4 7 9" fill="none" stroke="#7a5848" stroke-width="2.4" stroke-linecap="round"/></svg>Yiga Mentuh</a>
+    <a class="wordmark" href="index.html"><svg viewBox="0 0 22 30" aria-hidden="true"><ellipse cx="8" cy="24" rx="7" ry="5" transform="rotate(-20 8 24)" fill="currentColor"/><path d="M14 23V3c3 2 7 4 7 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Yiga Mentuh</a>
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
@@ -23,34 +25,146 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
+    <button class="theme-btn" type="button" hidden><span class="swatch" aria-hidden="true"></span><span class="theme-name">Sea Glass</span></button>
   </header>
-  <main id="main">
+  <div class="page-head">
     <h1 class="page-title">Projects</h1>
-    <p class="lede">Things I've built for classes and on my own time.</p>
+    <p class="lede">Pull one out of the crate. Every cover has a small demo you can play with. They're simplified versions made for this page, not the original code.</p>
+    <nav class="crate" aria-label="Projects on this page">
+      <ul>
+        <li><a class="spine butter" href="#hairclipify">Hairclipify</a></li>
+        <li><a class="spine sky" href="#matrix">FPGA calculator</a></li>
+        <li><a class="spine leaf" href="#gridquest">GridQuest</a></li>
+        <li><a class="spine rose" href="#embedded">Embedded labs</a></li>
+        <li><a class="spine lilac" href="#os">OS simulators</a></li>
+        <li><a class="spine tang" href="#arm">Robotic arm</a></li>
+        <li><a class="spine mint" href="#jpacman">JPacman</a></li>
+        <li><a class="spine sky" href="#search">Search race</a></li>
+        <li><a class="spine butter" href="#incidents">Incident log</a></li>
+      </ul>
+    </nav>
+  </div>
+  <canvas class="staff" aria-hidden="true"></canvas>
+  </div>
+  <main id="main">
 
-    <article class="project featured">
-      <span class="status">In progress</span>
-      <h2>ESP hair clip</h2>
-      <p>A hair clip with an ESP microcontroller that shows the song I'm currently listening to. It's still a rough prototype, and the case still needs to be designed and 3D printed. I like that it mixes the technical side with something I love doing in my spare time, which is listening to music.</p>
-      <p class="tools">ESP microcontroller, 3D printing</p>
+    <article class="project butter" id="hairclipify">
+      <div class="cover"><div class="disc" aria-hidden="true"></div><div class="sleeve"><div class="toy" data-toy="hairclip"></div></div></div>
+      <div class="liner">
+          <h2>Hairclipify</h2>
+          <p class="when">Dec 2026</p>
+          <ul class="notes">
+            <li>Programmed a tiny screen for a hair clip that animates floating music notes, with 3 themes and a dimmer.</li>
+            <li>Drew each frame in memory first to stop flicker, and added tap and hold button controls and a sleep mode.</li>
+            <li>Still to come: showing the song I'm listening to, and a 3D-printed case.</li>
+          </ul>
+          <p class="tools">C++, Arduino, ESP32-S3</p>
+          <p class="repo"><a href="https://github.com/yigamentuh/hairclipify">See the code on GitHub</a></p>
+      </div>
     </article>
-
-    <article class="project">
-      <h2>Web-controlled robotic arm</h2>
-      <p>A desktop robotic arm controlled from a web page. The Node.js and JavaScript interface sends commands over WebSockets to an Arduino, which I programmed in C/C++ to coordinate the arm's movement on several axes.</p>
-      <p class="tools">Node.js, JavaScript, HTML/CSS, WebSockets, Arduino, C/C++</p>
+    <article class="project sky" id="matrix">
+      <div class="cover"><div class="disc" aria-hidden="true"></div><div class="sleeve"><div class="toy" data-toy="matrix"></div></div></div>
+      <div class="liner">
+          <h2>FPGA matrix calculator</h2>
+          <p class="when">May to Aug 2026</p>
+          <ul class="notes">
+            <li>With an FPGA club team, built a 2 &times; 2 matrix multiplier that reads 4-bit switch inputs and draws the result over HDMI.</li>
+            <li>Split the design into 5 Verilog modules: input capture, multiplier, double-dabble BCD, HDMI pixel renderer and top level.</li>
+            <li>Used a rising-edge detector so each button press enters one value, and converted 9-bit results to decimal digits.</li>
+            <li>Drove HDMI with Vivado IP (clock wizard, video timing, RGB-to-DVI) and verified the modules with 3 testbenches.</li>
+          </ul>
+          <p class="tools">Verilog, Vivado, Zybo Z7-20 FPGA, HDMI</p>
+          <p class="repo"><a href="https://github.com/Carleton-University-FPGA-Dev-Club/cu-fpga-club-s26-project-super-cool-awesome-fpga-project">See the code on GitHub</a></p>
+      </div>
     </article>
-
-    <article class="project">
-      <h2>JPacman team project</h2>
-      <p>A Java version of Pac-Man built by a team of three across five assignments covering requirements, design, and testing. I set up our GitHub repository and a GitHub Actions pipeline that runs the full test suite on every push, traced each requirement to the classes that implement it, and rotated through Scrum Master, Product Owner, and QA Lead roles. I also used Atlassian Rovo to summarize test results and draft report documentation, then reviewed and edited what it wrote.</p>
-      <p class="tools">Java, Git/GitHub, GitHub Actions, Jira, Confluence, Rovo</p>
+    <article class="project leaf" id="gridquest">
+      <div class="cover"><div class="disc" aria-hidden="true"></div><div class="sleeve"><div class="toy" data-toy="grid"></div></div></div>
+      <div class="liner">
+          <h2>GridQuest live robot tracker</h2>
+          <p class="when">Oct 2023</p>
+          <ul class="notes">
+            <li>Built an Express server that sends JSON updates over WebSockets to a live map of 4 simulated robots.</li>
+            <li>Wrote the page that redraws the map every 2 seconds, and made the server stop when a browser disconnects.</li>
+          </ul>
+          <p class="tools">Node.js, Express, WebSockets, JavaScript</p>
+          <p class="repo"><a href="https://github.com/yigamentuh/Webserver">See the code on GitHub</a></p>
+      </div>
     </article>
-
-    <article class="project">
-      <h2>ARM microcontroller labs</h2>
-      <p>A series of hands-on labs programming a TI MSP432 (ARM Cortex-M4) microcontroller in embedded C.</p>
-      <p class="tools">Embedded C, ARM Cortex-M4, Keil MDK-ARM</p>
+    <article class="project rose" id="embedded">
+      <div class="cover"><div class="disc" aria-hidden="true"></div><div class="sleeve"><div class="toy" data-toy="stick"></div></div></div>
+      <div class="liner">
+          <h2>Embedded systems labs</h2>
+          <p class="when">Sep to Dec 2026</p>
+          <ul class="notes">
+            <li>Programmed a state machine that plays a note for each joystick position, then records and replays up to 16 notes.</li>
+            <li>Programmed a reaction game where a 10 ms timer interrupt changes LED colours, speeding up 10% after each hit.</li>
+            <li>Wrote an event-driven model of a satellite indoor unit in C and ran it with 2 other models on a 1 ms SysTick timer.</li>
+            <li>Fixed 17 bugs in a multi-model timing program and confirmed LED timing within 0.1 s of the model by stopwatch.</li>
+          </ul>
+          <p class="tools">C, TI MSP432 (ARM Cortex-M4), Keil, interrupts, timers</p>
+      </div>
+    </article>
+    <article class="project lilac" id="os">
+      <div class="cover"><div class="disc" aria-hidden="true"></div><div class="sleeve"><div class="toy" data-toy="sched"></div></div></div>
+      <div class="liner">
+          <h2>Operating system simulators and job queue</h2>
+          <p class="when">Oct to Dec 2026</p>
+          <ul class="notes">
+            <li>Wrote a thread-safe, fixed-size job queue in C, built on an atomic spinlock and a counting semaphore.</li>
+            <li>Wrote the scheduling logic for a CPU simulator: FCFS, Round Robin and SRTF, with I/O waits and context switches.</li>
+            <li>Wrote the page replacement logic for a virtual memory simulator: FIFO, LRU and Clock, with dirty-page tracking.</li>
+          </ul>
+          <p class="tools">C11, POSIX threads, atomics</p>
+      </div>
+    </article>
+    <article class="project tang" id="arm">
+      <div class="cover"><div class="disc" aria-hidden="true"></div><div class="sleeve"><div class="toy" data-toy="arm"></div></div></div>
+      <div class="liner">
+          <h2>Web-controlled robotic arm</h2>
+          <p class="when">Nov 2022 to Jan 2023</p>
+          <ul class="notes">
+            <li>Built a multi-axis robotic arm on an Arduino, controlled in real time from a browser interface over WebSockets.</li>
+            <li>Adapted open-source CAD models to fit the motor dimensions and wrote C++ firmware to coordinate arm movement.</li>
+          </ul>
+          <p class="tools">Arduino Uno R3, C/C++, Node.js, WebSockets</p>
+      </div>
+    </article>
+    <article class="project mint" id="jpacman">
+      <div class="cover"><div class="disc" aria-hidden="true"></div><div class="sleeve"><div class="toy" data-toy="ci"></div></div></div>
+      <div class="liner">
+          <h2>JPacman team project</h2>
+          <p class="when">Sep to Dec 2026</p>
+          <ul class="notes">
+            <li>Took turns as Scrum Master, Product Owner and QA Lead on a team of 3 extending a Java codebase.</li>
+            <li>Set up the team's GitHub repo and a GitHub Actions pipeline that runs every test on each code change.</li>
+            <li>Traced each requirement to the Java code behind it and documented the team's design decisions in Confluence.</li>
+            <li>Used Atlassian Rovo (AI) to summarize test results and draft reports, then reviewed and edited its output.</li>
+          </ul>
+          <p class="tools">Java, GitHub Actions, Jira, Confluence, Atlassian Rovo</p>
+      </div>
+    </article>
+    <article class="project sky" id="search">
+      <div class="cover"><div class="disc" aria-hidden="true"></div><div class="sleeve"><div class="toy" data-toy="search"></div></div></div>
+      <div class="liner">
+          <h2>Algorithm runtime analysis</h2>
+          <p class="when">Jul 2026</p>
+          <ul class="notes">
+            <li>Coded sequential and binary search and measured them on lists of up to 100,000 items, with graphs and a report.</li>
+          </ul>
+          <p class="tools">Python, Matplotlib</p>
+      </div>
+    </article>
+    <article class="project butter" id="incidents">
+      <div class="cover"><div class="disc" aria-hidden="true"></div><div class="sleeve"><div class="toy" data-toy="tickets"></div></div></div>
+      <div class="liner">
+          <h2>Security incident log</h2>
+          <p class="when">Aug 2026</p>
+          <ul class="notes">
+            <li>Built a command-line app that logs, resolves and reports security incidents, with input and duplicate checks.</li>
+            <li>Used an interface and an abstract class so new incident types can be added without changing how they're stored.</li>
+          </ul>
+          <p class="tools">Java</p>
+      </div>
     </article>
   </main>
   <footer class="site-footer">
@@ -66,6 +180,7 @@
     </ul>
     <p class="footer-copy">&copy; <span class="year">2026</span> Yiga Mentuh</p>
   </footer>
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
+  <script src="toys.js?v=7"></script>
 </body>
 </html>

@@ -1,8 +1,171 @@
-// Record player on the home page + copy-email button on the contact page.
-// Sound only starts when the visitor presses the record player (browsers require a click first).
+// Shared by every page: colour themes, the wavy staff, the copy-email button and the record player.
+// Sound only starts when the visitor presses something (browsers require a click first).
 (function () {
   // keep the footer's copyright year current
   document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- themes, same three as the hair clip ----------
+  const THEMES = [["sea", "Sea Glass"], ["lavender", "Lavender Dream"], ["aero", "Frutiger Aero"]];
+  const root = document.documentElement;
+  const themeBtn = document.querySelector(".theme-btn");
+  let themeIdx = Math.max(0, THEMES.findIndex((t) => t[0] === root.dataset.theme));
+
+  function setTheme(i) {
+    themeIdx = (i + THEMES.length) % THEMES.length;
+    const [key, name] = THEMES[themeIdx];
+    root.dataset.theme = key;
+    try { localStorage.setItem("theme", key); } catch (e) { /* private mode, that's fine */ }
+    if (themeBtn) {
+      themeBtn.querySelector(".theme-name").textContent = name;
+      themeBtn.setAttribute("aria-label", "Colour theme: " + name + ". Change theme");
+    }
+    document.dispatchEvent(new CustomEvent("themechange", { detail: key }));
+  }
+  if (themeBtn) {
+    themeBtn.hidden = false;
+    themeBtn.addEventListener("click", () => setTheme(themeIdx + 1));
+  }
+
+  // ---------- one short plucked note, used by the staff and the demos ----------
+  let pluckCtx = null;
+  function pluck(freq, delay) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!pluckCtx) pluckCtx = new AC();
+    if (pluckCtx.state === "suspended") pluckCtx.resume();
+    const t = pluckCtx.currentTime + (delay || 0) + 0.01;
+    [[1, 0.16], [2, 0.05], [3, 0.015]].forEach(([mult, level]) => {
+      const osc = pluckCtx.createOscillator();
+      const g = pluckCtx.createGain();
+      osc.frequency.value = freq * mult;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(level, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+      osc.connect(g).connect(pluckCtx.destination);
+      osc.start(t);
+      osc.stop(t + 1);
+    });
+  }
+
+  // draws one music note on a canvas; x, y is the middle of the note head
+  function drawNote(c, kind, x, y, s, color) {
+    const head = (hx, hy) => {
+      c.beginPath();
+      c.ellipse(hx, hy, 6.4 * s, 4.6 * s, -0.35, 0, Math.PI * 2);
+      c.fill();
+    };
+    c.fillStyle = c.strokeStyle = color;
+    c.lineWidth = 2 * s;
+    c.lineCap = "round";
+    head(x, y);
+    const sx = x + 5.6 * s, top = y - 26 * s;
+    c.beginPath(); c.moveTo(sx, y - s); c.lineTo(sx, top); c.stroke();
+    if (kind === 0) {
+      c.lineWidth = 2.8 * s;
+      c.beginPath(); c.moveTo(sx, top + s);
+      c.bezierCurveTo(sx + 2 * s, top + 7 * s, sx + 11 * s, top + 8 * s, sx + 7 * s, top + 17 * s);
+      c.stroke();
+    } else if (kind === 1) {
+      const x2 = x + 18 * s, y2 = y - 4 * s;
+      head(x2, y2);
+      c.lineWidth = 2 * s;
+      c.beginPath(); c.moveTo(x2 + 5.6 * s, y2 - s); c.lineTo(x2 + 5.6 * s, y2 - 26 * s); c.stroke();
+      c.lineWidth = 5 * s; c.lineCap = "butt";
+      c.beginPath(); c.moveTo(sx - s, top + 2 * s); c.lineTo(x2 + 6.6 * s, y2 - 24 * s); c.stroke();
+    }
+  }
+
+  // runs draw(seconds, dt) only while the element is on screen; draws once if motion is off
+  function animate(el, draw) {
+    if (reduceMotion) { draw(0.8, 0); return () => draw(0.8, 0); }
+    let visible = false, last = 0, t = 0, raf = 0;
+    draw(0, 0);  // so it's never blank before it scrolls into view
+    const tick = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.1);
+      last = now; t += dt;
+      draw(t, dt);
+      if (visible) raf = requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf);
+      visible = e.isIntersecting;
+      if (visible) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }).observe(el);
+    return () => draw(t, 0);
+  }
+
+  window.site = { reduceMotion, setTheme, nextTheme: () => setTheme(themeIdx + 1), theme: () => THEMES[themeIdx], pluck, drawNote, animate };
+
+  // ---------- the wavy staff under every page heading ----------
+  // Notes drift along it. Tap one to hear it: higher on the staff is a higher note.
+  const staff = document.querySelector(".staff");
+  if (staff) {
+    const c = staff.getContext("2d");
+    const SCALE = [329.63, 369.99, 415.3, 493.88, 554.37, 659.25, 739.99, 830.61, 987.77];  // E major pentatonic
+    const GAP = 15, TOP = 70;
+    let w = 0, h = 0, colors = {}, notes = [], energy = 1, redraw = () => {};
+    const wave = (x, t) => (Math.sin(x * 0.009 + t * 1.1) * 9 + Math.sin(x * 0.021 - t * 0.7) * 3) * energy;
+
+    const readColors = () => {
+      const css = getComputedStyle(root);
+      const v = (n) => css.getPropertyValue(n).trim();
+      colors = { line: v("--line"), note: v("--note"), hot: v("--accent"), paper: v("--paper") };
+    };
+    const size = () => {
+      const r = staff.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      w = r.width; h = r.height;
+      staff.width = w * d; staff.height = h * d;
+      c.setTransform(d, 0, 0, d, 0, 0);
+      const count = Math.max(5, Math.round(w / 130));
+      notes = Array.from({ length: count }, (_, i) => ({
+        x: (i + 0.3 + Math.random() * 0.4) * (w / count),
+        step: Math.floor(Math.random() * SCALE.length),
+        speed: 14 + Math.random() * 16, kind: Math.floor(Math.random() * 3), s: 1 + Math.random() * 0.35, hop: 0,
+      }));
+    };
+    const yOf = (n, t) => TOP + GAP * 4 - n.step * (GAP / 2) + wave(n.x, t) - Math.sin(Math.min(n.hop, 1) * Math.PI) * 16;
+    let now = 0;
+    const draw = (t, dt) => {
+      now = t;
+      const target = document.querySelector(".turntable.is-playing") ? 1.9 : 1;
+      energy += (target - energy) * Math.min(1, dt * 2);
+      c.clearRect(0, 0, w, h);
+      // the page underneath is cut to the same wave
+      c.fillStyle = colors.paper;
+      c.beginPath(); c.moveTo(0, h);
+      for (let x = 0; x <= w + 8; x += 8) c.lineTo(x, TOP + GAP * 4 + wave(x, t));
+      c.lineTo(w, h); c.fill();
+      c.strokeStyle = colors.line; c.lineWidth = 2;
+      for (let l = 0; l < 5; l++) {
+        c.beginPath();
+        for (let x = 0; x <= w + 8; x += 8) c[x ? "lineTo" : "moveTo"](x, TOP + GAP * l + wave(x, t));
+        c.stroke();
+      }
+      notes.forEach((n) => {
+        n.x += n.speed * dt * energy;
+        if (n.hop > 0) n.hop = n.hop + dt * 2.6 > 1 ? 0 : n.hop + dt * 2.6;
+        if (n.x > w + 40) { n.x = -40; n.step = Math.floor(Math.random() * SCALE.length); }
+        drawNote(c, n.kind, n.x, yOf(n, t), n.s, n.hop ? colors.hot : colors.note);
+      });
+    };
+    const hit = (e) => {
+      const r = staff.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      return notes.find((n) => Math.abs(x - n.x - 6) < 20 && y > yOf(n, now) - 40 && y < yOf(n, now) + 14);
+    };
+    staff.addEventListener("pointermove", (e) => { staff.style.cursor = hit(e) ? "pointer" : ""; });
+    staff.addEventListener("pointerdown", (e) => {
+      const n = hit(e);
+      if (n) { n.hop = 0.01; pluck(SCALE[n.step]); }
+    });
+    readColors(); size();
+    redraw = animate(staff, draw);
+    let lastW = window.innerWidth;
+    window.addEventListener("resize", () => { if (window.innerWidth !== lastW) { lastW = window.innerWidth; size(); redraw(); } });
+    document.addEventListener("themechange", () => { readColors(); redraw(); });
+  }
+  setTheme(themeIdx);
 
   // ---------- copy email ----------
   document.querySelectorAll(".copy-btn").forEach((btn) => {
@@ -22,7 +185,6 @@
   const caption = document.querySelector(".tt-caption");
   const idleText = caption ? caption.textContent : "";
   const playingText = "Now playing: Debussy, Arabesque No. 1. Tap again to stop.";
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Debussy, Arabesque No. 1, bars 4 to 16 (the syncopated triplets into the main theme).
   // [tick, length, note, velocity] at 480 ticks per beat, from the mfiles.co.uk MIDI file.

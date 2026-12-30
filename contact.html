@@ -9,12 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,100,1&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"sea"}catch(e){document.documentElement.dataset.theme="sea"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="band">
   <header class="site-header">
-    <a class="wordmark" href="index.html"><svg viewBox="0 0 22 30" aria-hidden="true"><ellipse cx="8" cy="24" rx="7" ry="5" transform="rotate(-20 8 24)" fill="#7a5848"/><path d="M14 23V3c3 2 7 4 7 9" fill="none" stroke="#7a5848" stroke-width="2.4" stroke-linecap="round"/></svg>Yiga Mentuh</a>
+    <a class="wordmark" href="index.html"><svg viewBox="0 0 22 30" aria-hidden="true"><ellipse cx="8" cy="24" rx="7" ry="5" transform="rotate(-20 8 24)" fill="currentColor"/><path d="M14 23V3c3 2 7 4 7 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Yiga Mentuh</a>
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
@@ -23,10 +25,15 @@
         <li><a href="contact.html" aria-current="page">Contact</a></li>
       </ul>
     </nav>
+    <button class="theme-btn" type="button" hidden><span class="swatch" aria-hidden="true"></span><span class="theme-name">Sea Glass</span></button>
   </header>
-  <main id="main">
-    <h1 class="page-title">Contact me</h1>
+  <div class="page-head">
+    <h1 class="page-title">Say hi</h1>
     <p class="lede">Email is the best way to reach me. I'm looking for engineering internships in 2027, so if you have a role that might fit, I'd love to hear about it.</p>
+  </div>
+  <canvas class="staff" aria-hidden="true"></canvas>
+  </div>
+  <main id="main">
     <ul class="contact-list">
       <li><span class="k">Email</span><span class="v"><a href="mailto:yigamentuh@gmail.com">yigamentuh@gmail.com</a> <button class="copy-btn" type="button" data-copy="yigamentuh@gmail.com">Copy</button></span></li>
       <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/yiga-mentuh/">linkedin.com/in/yiga-mentuh</a></li>
@@ -46,6 +53,6 @@
     </ul>
     <p class="footer-copy">&copy; <span class="year">2026</span> Yiga Mentuh</p>
   </footer>
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
